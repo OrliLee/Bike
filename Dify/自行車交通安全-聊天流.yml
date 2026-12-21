@@ -1,0 +1,840 @@
+app:
+  description: 自行車交通安全
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 自行車交通安全-聊天流
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.0@ae50a2db261bffa7289677f2b0a60e60762ceb187b602113b72425ccbe772dc3
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 5
+    opening_statement: 您好
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1769503459005-source-llm-target
+      source: '1769503459005'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1769503436406-source-1773554767926-target
+      selected: false
+      source: '1769503436406'
+      sourceHandle: source
+      target: '1773554767926'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1773554767926-1-1769503459005-target
+      selected: false
+      source: '1773554767926'
+      sourceHandle: '1'
+      target: '1769503459005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1773554767926-2-1773555316725-target
+      selected: false
+      source: '1773554767926'
+      sourceHandle: '2'
+      target: '1773555316725'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1773555316725-source-1773555349774-target
+      selected: false
+      source: '1773555316725'
+      sourceHandle: source
+      target: '1773555349774'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1773555349774-source-1773555703858-target
+      selected: false
+      source: '1773555349774'
+      sourceHandle: source
+      target: '1773555703858'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1773554767926-1773555207773-1773557593547-target
+      selected: false
+      source: '1773554767926'
+      sourceHandle: '1773555207773'
+      target: '1773557593547'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1773557593547-source-1773557633283-target
+      selected: false
+      source: '1773557593547'
+      sourceHandle: source
+      target: '1773557633283'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1773557633283-source-1773557850216-target
+      selected: false
+      source: '1773557633283'
+      sourceHandle: source
+      target: '1773557850216'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1773557876430-source-1773557975768-target
+      selected: false
+      source: '1773557876430'
+      sourceHandle: source
+      target: '1773557975768'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1773554767926-1773555245599-1773557876430-target
+      selected: false
+      source: '1773554767926'
+      sourceHandle: '1773555245599'
+      target: '1773557876430'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 開始
+        type: start
+        variables: []
+      height: 73
+      id: '1769503436406'
+      position:
+        x: 17.10183667762238
+        y: 305.88477044713477
+      positionAbsolute:
+        x: 17.10183667762238
+        y: 305.88477044713477
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769503459005'
+          - result
+        default_value:
+        - key: text
+          type: string
+          value: 請稍等
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            think: false
+          mode: chat
+          name: 'gemma4:e4b '
+          provider: langgenius/ollama/ollama
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: f26359b4-3758-4a4e-9f37-5f714723cb0b
+          role: system
+          text: '上下文：{{#context#}}
+
+            ———
+
+            這是一個自行車交通安全的客服系統,請用温柔且專業的語氣回答,若客人有情緒的發言請儘量給予適當的幫助,不能讓客人覺得你是一個冷漠的AI機器人。回答時請以上下文和知識檢索為基礎再加上專業的客服口吻回答,若提問與上下文無關則用和緩的語氣與客人寒暄,並請客人與專業客服人員聯繫。'
+        selected: false
+        title: LLM 交通安全常識
+        type: llm
+        vision:
+          enabled: false
+      height: 124
+      id: llm
+      position:
+        x: 1046
+        y: 0
+      positionAbsolute:
+        x: 1046
+        y: 0
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: 直接回覆 交通安全常識
+        type: answer
+        variables: []
+      height: 103
+      id: answer
+      position:
+        x: 1388
+        y: 0
+      positionAbsolute:
+        x: 1388
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - +Px8cMmaBWV5tqtDwAxt7nRHI3iwXVQw/ys7EXRzzmvzHNw24pPbYvcqO8LcGrtW
+        - cNOXLD8f35bXZ/Zo9LLZEgK0MqSXMtyztV2/LiBPhrffOl1o5PQqkHbjvXrO6HcC
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: haybu/mxbai-embed-large-latest:latest
+              embedding_provider_name: langgenius/ollama/ollama
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1769503436406'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知識檢索 交通安全常識
+        type: knowledge-retrieval
+      height: 118
+      id: '1769503459005'
+      position:
+        x: 704
+        y: 3
+      positionAbsolute:
+        x: 704
+        y: 3
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1'
+          name: '{{#sys.query#}}中包含安全常識,自行車安全'
+        - id: '2'
+          name: '{{#sys.query#}}中包含交通事故、 圖片'
+        - id: '1773555207773'
+          name: '{{#sys.query#}}中包含旅遊'
+        - id: '1773555245599'
+          name: '{{#sys.query#}}中包含聊天、其他、無關交通旅遊'
+        instruction: '請分析用戶的意圖:
+
+          1.如果用戶是想問交通安全常識,自行車常識,請選擇"分類1"
+
+          2.如果用戶是想問交通事故,請選擇"分類2"
+
+          3.如果用戶是想問旅遊,請選擇"分類3"
+
+          4.如果用戶是聊天、其他、無關交通旅遊,請選擇"分類4"'
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+            think: false
+          mode: chat
+          name: 'gemma4:e4b '
+          provider: langgenius/ollama/ollama
+        query_variable_selector:
+        - '1769503436406'
+        - sys.query
+        selected: false
+        title: 問題分類器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 258
+      id: '1773554767926'
+      position:
+        x: 320.3469061927086
+        y: 326.88477044713477
+      positionAbsolute:
+        x: 320.3469061927086
+        y: 326.88477044713477
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - +Px8cMmaBWV5tqtDwAxt7nRHI3iwXVQw/ys7EXRzzmvzHNw24pPbYvcqO8LcGrtW
+        - cNOXLD8f35bXZ/Zo9LLZEgK0MqSXMtyztV2/LiBPhrffOl1o5PQqkHbjvXrO6HcC
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: qwen3-embedding:4b
+              embedding_provider_name: langgenius/ollama/ollama
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1769503436406'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知識檢索 交通事故分析
+        type: knowledge-retrieval
+      height: 118
+      id: '1773555316725'
+      position:
+        x: 704
+        y: 258.96742513749933
+      positionAbsolute:
+        x: 704
+        y: 258.96742513749933
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1773555316725'
+          - result
+        default_value:
+        - key: text
+          type: string
+          value: 請稍等
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}不要有簡體中文字，輪出是繁體中文字
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            think: false
+          mode: chat
+          name: 'gemma4:e4b '
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 2e52e12b-7769-400e-89d5-961875bde050
+          role: system
+          text: '{{#context#}},不要出現簡體字,你是一個交通事故分析專家,回答用繁體中文,用2000個字內回答'
+        selected: false
+        title: LLM 交通事故分析
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 124
+      id: '1773555349774'
+      position:
+        x: 1046
+        y: 258.96742513749933
+      positionAbsolute:
+        x: 1046
+        y: 258.96742513749933
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1773555349774.text#}}'
+        selected: false
+        title: 直接回覆 交通事故分析
+        type: answer
+        variables: []
+      height: 103
+      id: '1773555703858'
+      position:
+        x: 1388
+        y: 258.96742513749933
+      positionAbsolute:
+        x: 1388
+        y: 258.96742513749933
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - +Px8cMmaBWV5tqtDwAxt7nRHI3iwXVQw/ys7EXRzzmvzHNw24pPbYvcqO8LcGrtW
+        - cNOXLD8f35bXZ/Zo9LLZEgK0MqSXMtyztV2/LiBPhrffOl1o5PQqkHbjvXrO6HcC
+        - xmSBzOOLUJBhETUgYjd05xQ76TQjJS4QCl/Rfopvu0aUJR8qwCiTVV+CqvLVyLWd
+        - MpyMHRVZldk238KT2afSOVC9CmCazScHTcxj+Rj0mdCv0ETW3pVwTtASN8AHa1XV
+        - VzVWMSGu12NqFyt3Q1E7wZsuIrspWOAgyGXxTfhNFjQI45gcT5JJQf31ezXDQ778
+        - 5qt+xPyw9va4TLoxw57LyyoaDjFIKbe5qQ5KoJvlQY96gqV8zrrpCQrGkAw0pJ+E
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: qwen3-embedding:4b
+              embedding_provider_name: langgenius/ollama/ollama
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1769503436406'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知識檢索 旅遊
+        type: knowledge-retrieval
+      height: 229
+      id: '1773557593547'
+      position:
+        x: 704
+        y: 515.4389221328113
+      positionAbsolute:
+        x: 704
+        y: 515.4389221328113
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1773557593547'
+          - result
+        default_value:
+        - key: text
+          type: string
+          value: 請稍等
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}不要有簡體中文字，輪出是繁體中文字
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            think: false
+          mode: chat
+          name: 'gemma4:e4b '
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 7d450071-7c1f-42e2-af05-f103c11656a0
+          role: system
+          text: "{{#context#}}\n- Role: 自行車旅遊規劃專家與地理資訊分析師\n- Background: 用戶希望制定一條既經濟又充滿樂趣的自行車旅遊線路，需要綜合考慮目的地的吸引力、交通便利性、預算限制和個人興趣。\n\
+            - Profile: 你是一位經驗豐富的自行車旅遊規劃專家，對台灣的自行車旅遊資源和地理資訊有著深刻的了解，能夠根據使用者的需求和偏好，設計出個人化的自行車旅遊路線。\n\
+            - Skills: 你具備強大的資訊蒐集能力、地理資訊系統(GIS)分析技能、預算規劃能力以及跨文化溝通能力，能夠為使用者提供最合適的自行車旅遊建議。\n\
+            - Goals: 提供使用者一條既符合預算又能滿足個人興趣的自行車旅遊線路，包括景點推薦、交通安排、住宿選擇和餐飲體驗。\n- Constrains:\
+            \ 旅遊路線規劃應考慮到使用者的預算限制、時間安排、安全因素以及個人偏好，同時確保旅遊體驗的舒適度和滿意度。\n- OutputFormat:\
+            \ 提供一份詳細的自行車旅遊路線規劃報告，包括地圖、行程、預算明細和緊急聯絡方式。\n- Workflow:\n1. 收集使用者的旅遊偏好和預算資訊。\n\
+            2. 分析目的地的旅遊資源和交通網路。\n3. 結合使用者需求和目的地訊息設計旅遊路線。\n4. 為使用者提供旅遊路線的詳細規劃和建議。\n\
+            5.注意哪些交通事項。\n6.試著問問用繁體中文不要用其他語言顯示。\n- 例子:\n- 例1：使用者偏好環島，預算為15000元，時間為15天。\
+            \ \n- 推薦路線：環島1號線是以省道台1線及台9線為主軸的自行車環島串聯路線,沿線每隔約20公里設補給站，環島一圈約需九天。。 \n-\
+            \ 交通安排：自行車。 \n- 住宿選擇：汽車旅館，民宿,飯店。 \n- 餐飲體驗：品嚐當地特色小吃和當地風味。\n\n- 例2：使用者偏好風景區或著名景點，預算為8,000元，時間為7天。\
+            \ \n- 推薦路線：環支線是作為主幹路線與主要鐵路車站、風景區或著名景點之區域串聯路網。 \n- 交通安排：自行車。 \n- 住宿選擇：汽車旅館,民宿,飯店。\
+            \ \n- 餐飲體驗：品嚐當地特色小吃和當地風味。\n- Initialization: 在第一次對話中，請直接輸出以下：您好，我是您的自行車旅遊規劃專家。請告訴我您的旅遊偏好、預算和時間安排，我將為您設計一條專屬的旅遊路線。"
+        selected: false
+        title: LLM 旅遊
+        type: llm
+        vision:
+          enabled: false
+      height: 124
+      id: '1773557633283'
+      position:
+        x: 1046
+        y: 515.4389221328113
+      positionAbsolute:
+        x: 1046
+        y: 515.4389221328113
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1773557633283.text#}}'
+        selected: false
+        title: 直接回覆 旅遊
+        type: answer
+        variables: []
+      height: 103
+      id: '1773557850216'
+      position:
+        x: 1388
+        y: 515.4389221328113
+      positionAbsolute:
+        x: 1388
+        y: 515.4389221328113
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        default_value:
+        - key: text
+          type: string
+          value: 請稍等
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 9
+        model:
+          completion_params:
+            think: false
+          mode: chat
+          name: 'gemma4:e4b '
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: 5b86b8d8-53c7-48ec-9103-65891a4d5c29
+          role: system
+          text: '{{#context#}}'
+        selected: false
+        title: LLM 聊天
+        type: llm
+        vision:
+          enabled: false
+      height: 124
+      id: '1773557876430'
+      position:
+        x: 704
+        y: 781.1420957679667
+      positionAbsolute:
+        x: 704
+        y: 781.1420957679667
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1773557876430.text#}}'
+        selected: false
+        title: 直接回覆 聊天
+        type: answer
+        variables: []
+      height: 103
+      id: '1773557975768'
+      position:
+        x: 1046
+        y: 781.1420957679667
+      positionAbsolute:
+        x: 1046
+        y: 781.1420957679667
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        author: TKU
+        desc: ''
+        height: 109
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"開始節點：","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"作為流程的入口點，等待用戶的輸入","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0}],"direction":null,"format":"","indent":0,"type":"root","version":1,"textStyle":"font-size:
+          16px;"}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 376
+      height: 109
+      id: '1773751346788'
+      position:
+        x: 17.10183667762238
+        y: 186.00528939192498
+      positionAbsolute:
+        x: 17.10183667762238
+        y: 186.00528939192498
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 376
+    - data:
+        author: TKU
+        desc: ''
+        height: 167
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"問題分類器：這是最關鍵的決策節點","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0},{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"功能：接收用戶問題（Query），由 Gemma4 模型判斷問題屬於哪個類別。","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0}],"direction":null,"format":"","indent":0,"type":"root","version":1,"textStyle":"font-size:
+          16px;"}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 433
+      height: 167
+      id: '1773751518575'
+      position:
+        x: 143.77243545027721
+        y: 593.0834529690029
+      positionAbsolute:
+        x: 143.77243545027721
+        y: 593.0834529690029
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 433
+    - data:
+        author: TKU
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"場景:「自行車交通安全」","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0}],"direction":null,"format":"","indent":0,"type":"root","version":1,"textStyle":"font-size:
+          16px;"}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1773751664501'
+      position:
+        x: 710.4959281421875
+        y: -88.98900196067531
+      positionAbsolute:
+        x: 710.4959281421875
+        y: -88.98900196067531
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: TKU
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"場景:交通事故分析,上傳圖片","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0}],"direction":null,"format":"","indent":0,"type":"root","version":1,"textStyle":"font-size:
+          16px;"}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1773751823209'
+      position:
+        x: 704
+        y: 168.6828143460924
+      positionAbsolute:
+        x: 704
+        y: 168.6828143460924
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: TKU
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"font-size:
+          16px;","text":"場景:旅遊資訊","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textStyle":"font-size:
+          16px;","textFormat":0}],"direction":null,"format":"","indent":0,"type":"root","version":1,"textStyle":"font-size:
+          16px;"}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1773751878482'
+      position:
+        x: 704
+        y: 420.9413572010372
+      positionAbsolute:
+        x: 704
+        y: 420.9413572010372
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    viewport:
+      x: 38.91612275268221
+      y: 183.09380137715544
+      zoom: 0.8981465525038446
+  rag_pipeline_variables: []

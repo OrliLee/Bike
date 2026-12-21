@@ -1,0 +1,119 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Mobile.master.cs" Inherits="WebApplication1.Site_Mobile" %>
+<%@ Register Src="~/ViewSwitcher.ascx" TagPrefix="friendlyUrls" TagName="ViewSwitcher" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <asp:ContentPlaceHolder runat="server" ID="HeadContent" />
+</head>
+<body>
+<script>
+    window.difyChatbotConfig = {
+        token: 'D8CPFxarlnH8JUEv',
+        baseUrl: 'http://163.13.198.150:70/',
+        inputs: {
+            // You can define the inputs from the Start node here
+            // key is the variable name
+            // e.g.
+            // name: "NAME"
+        },
+        systemVariables: {
+            // user_id: 'YOU CAN DEFINE USER ID HERE',
+            // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+        },
+        userVariables: {
+            // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+            // name: 'YOU CAN DEFINE USER NAME HERE',
+        },
+    }
+</script>
+<script
+ src="http://163.13.198.150:70/embed.min.js"
+ id="D8CPFxarlnH8JUEv"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+  }
+</style>
+	<style>
+	  #dify-chatbot-bubble-button {
+		background-color: #1C64F2 !important;
+	  }
+	  #dify-chatbot-bubble-window {
+		width: 30rem !important;
+		height: 50rem !important;
+	  }
+	</style>
+
+
+    <form id="form1" runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-dark bg-dark" role="navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand" runat="server" href="~/">自行車交通安全</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavbar" aria-controls="mobileNavbar" aria-expanded="false" aria-label="切換導覽">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mobileNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">首頁</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/PowerBI">PowerBI</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/AI">Ai 助理</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/TGOS">TGOS內嵌網址</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="https://www.tgos.tw/MapSites/Web/Map/MS_Map.aspx?type=view&themeid=47148">TGOS-自行車GPS</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="https://www.google.com/maps/d/edit?mid=1r45lb_HDAfFc_KeQOjpx1WPKAGFPm4M&usp=sharing">Google MyMap</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/GoogleMyMap">GoogleMyMap內嵌網頁</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div>
+            <h4 style="margin:0.5rem 0;">Mobile Master Page</h4>
+            <asp:ContentPlaceHolder runat="server" ID="FeaturedContent" />
+            <section class="content-wrapper main-content clear-fix">
+                <asp:ContentPlaceHolder runat="server" ID="MainContent" />
+            </section>
+            <friendlyUrls:ViewSwitcher runat="server" />
+        </div>
+</form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>
